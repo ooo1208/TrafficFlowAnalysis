@@ -1,0 +1,46 @@
+# Traffic Flow Analysis Configuration
+
+# Model settings
+model:
+  path: "best.pt"  # Model file path (yolov8n.pt, yolov8m.pt, or custom best.pt)
+  confidence: 0.4  # Detection confidence threshold
+
+# Display settings
+display:
+  show_video: true
+  scale: 0.7  # Display window scale
+  line_thickness: 2
+  text_scale: 0.4
+  text_thickness: 1
+
+# Tracking settings
+tracking:
+  max_history_length: 30  # Maximum trajectory history length
+  max_age: 15  # Maximum frames to keep lost tracks
+  trajectory_thickness: 2
+  point_radius: 2
+
+# Detection line settings
+detection_line:
+  position_ratio: 0.65  # Line position as ratio of frame height (0.0-1.0)
+
+# Vehicle classification thresholds
+classification:
+  taxi:
+    yellow_threshold: 0.05
+    green_threshold: 0.05
+  tricycle:
+    dark_red_threshold: 0.1
+    black_threshold: 0.2
+
+# DeepSORT settings (if available)
+deepsort:
+  max_age: 15
+  n_init: 2
+  nms_max_overlap: 0.7
+  max_cosine_distance: 0.5
+  nn_budget: 100
+  embedder: "mobilenet"
+  half: true
+  bgr: true
+  embedder_gpu: true
